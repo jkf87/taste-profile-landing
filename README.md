@@ -216,6 +216,4 @@ React, Next.js, Astro, SvelteKit 등에서는 프로젝트 기본 build, lint, t
 
 ## 출처와 크레딧
 
-이 스킬은 Vibe Design Starter Kit v1.0을 사용하며 얻은 실전 흐름을 독립형 규칙으로 재설계한 결과입니다. 스타터킷 코드와 패키지를 포함하지 않으며 해당 저장소를 실행 중에 참조하지 않습니다.
-
 README 만화의 표현 방식은 [handdrawn-ppt](https://github.com/jkf87/handdrawn-ppt)의 clean 모드를 따라 제작했습니다. 캐릭터는 사용자 제공 원본을 바탕으로 사용했습니다.
