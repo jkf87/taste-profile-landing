@@ -80,7 +80,7 @@ pnpm storybook
 | MUI 커스텀 테마 | 팔레트, 타이포그래피, 간격, 모양, 그림자, breakpoint, transition, z-index, component override |
 | 재사용 자산 | 7개 범주의 독립 MUI 컴포넌트 52개와 colocated story |
 | Storybook 작업실 | 57개 스토리, Controls, Docs, taxonomy·catalog·rule graph overview |
-| 접근성·Vitest | a11y addon, 8개 계약·안전 테스트, 57개 Chromium story test, 핵심 play assertion, blocking axe gate |
+| 접근성·Vitest | a11y addon, 9개 계약·안전 테스트, 57개 Chromium story test, 핵심 play assertion, blocking axe gate |
 | UI 택소노미 | 9개 그룹, 207개 항목 |
 | 워크플로우 | `component-work`, `convert-external`, `stable-layout` |
 | 외부 컴포넌트 변환 | React·TypeScript·Tailwind·styled-components를 MUI theme·`sx`·기존 자산으로 변환 |

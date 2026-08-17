@@ -22,6 +22,29 @@ async function generatorFixture() {
     path.join(root, 'scripts', 'generate-components.mjs'),
     path.join(fixture, 'scripts', 'generate-components.mjs'),
   );
+  await copyFile(
+    path.join(root, 'scripts', 'generated-paths.mjs'),
+    path.join(fixture, 'scripts', 'generated-paths.mjs'),
+  );
+  return fixture;
+}
+
+async function syncFixture() {
+  const fixture = await mkdtemp(path.join(os.tmpdir(), 'taste-profile-sync-'));
+  await mkdir(path.join(fixture, 'scripts'));
+  await mkdir(path.join(fixture, 'src', 'data'), { recursive: true });
+  await copyFile(
+    path.join(root, 'scripts', 'sync-catalog.mjs'),
+    path.join(fixture, 'scripts', 'sync-catalog.mjs'),
+  );
+  await copyFile(
+    path.join(root, 'scripts', 'generated-paths.mjs'),
+    path.join(fixture, 'scripts', 'generated-paths.mjs'),
+  );
+  await copyFile(
+    path.join(root, 'src', 'data', 'uiTaxonomy.js'),
+    path.join(fixture, 'src', 'data', 'uiTaxonomy.js'),
+  );
   return fixture;
 }
 
@@ -102,6 +125,30 @@ describe('MUI Storybook profile contract', () => {
         [path.join(fixture, 'scripts', 'generate-components.mjs')],
       )).rejects.toThrow(/Refusing unsafe generated directory/);
       await expect(readFile(sentinel, 'utf8')).resolves.toBe('keep me\n');
+    } finally {
+      await rm(fixture, { recursive: true, force: true });
+      await rm(outside, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects synchronized outputs that traverse the generated directory symlink', async () => {
+    const fixture = await syncFixture();
+    const outside = await mkdtemp(path.join(os.tmpdir(), 'taste-profile-sync-outside-'));
+    const sentinel = path.join(outside, 'OutsideOnly.txt');
+    await writeFile(sentinel, 'keep me\n');
+    await writeFile(
+      path.join(outside, 'componentManifest.json'),
+      `${JSON.stringify({ components: [] })}\n`,
+    );
+    await symlink(outside, path.join(fixture, 'src', 'generated'));
+
+    try {
+      await expect(execFile(
+        process.execPath,
+        [path.join(fixture, 'scripts', 'sync-catalog.mjs')],
+      )).rejects.toThrow(/Refusing unsafe generated directory/);
+      await expect(readFile(sentinel, 'utf8')).resolves.toBe('keep me\n');
+      await expect(access(path.join(outside, 'componentCatalog.json'))).rejects.toThrow();
     } finally {
       await rm(fixture, { recursive: true, force: true });
       await rm(outside, { recursive: true, force: true });
