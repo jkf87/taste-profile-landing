@@ -1,13 +1,13 @@
 ---
 name: taste-profile-landing
-description: Turn taste references, screenshots, ranked design directions, or an existing website into an original production landing-page route. Includes product framing, a portable design contract, component reuse, stable responsive layout, semantic implementation, CJK-safe typography, generated-asset boundaries, bounded verification, and optional Impeccable Live steering. Works without the Vibe Design Starter Kit, MUI, Storybook, Taste MCP, image-provider CLIs, or Impeccable.
+description: Turn taste references, screenshots, ranked design directions, or an existing website into an original production landing-page route. Includes product framing, a portable design contract, component reuse, stable responsive layout, semantic implementation, CJK-safe typography, generated-asset boundaries, bounded verification, optional Impeccable Live steering, and an optional MUI + Storybook React profile with 50+ components, 207+ UI taxonomy, Controls, accessibility, Vitest, and synchronized workflows. Use for new landing pages, reference-driven redesigns, native-stack implementation, or bootstrapping a React design workshop.
 ---
 
 # Taste Profile Landing
 
 Translate subjective taste into inspectable constraints and a real landing page. Preserve product truth, current routes, and the target project's native stack.
 
-This package is self-contained. Treat Taste MCP, image generation, browser automation, and Impeccable Live as optional capabilities. Never block the core workflow because one is missing.
+This package is self-contained. Treat Taste MCP, image generation, browser automation, Impeccable Live, and the MUI + Storybook project profile as optional capabilities. Never block the core workflow because one is missing.
 
 ## Load only the needed references
 
@@ -16,6 +16,7 @@ This package is self-contained. Treat Taste MCP, image generation, browser autom
 - Read [references/taste-profile.md](references/taste-profile.md) when the user's stored taste is the baseline.
 - Read [references/acceptance.md](references/acceptance.md) before implementation and handoff.
 - Read [references/impeccable-live.md](references/impeccable-live.md) only when Live is explicitly active.
+- Read [references/mui-storybook-profile.md](references/mui-storybook-profile.md) when the user requests MUI, Storybook, a component workshop, taxonomy assets, external-to-MUI conversion, or a ready-to-run React template.
 
 Newer direct user feedback outranks stored taste and older references.
 
@@ -62,6 +63,18 @@ Resolve contradictory directions in the contract before styling. Ask only when t
 3. Follow the target framework and styling convention. Do not introduce a UI kit, CSS framework, animation library, icon package, or runtime solely for this skill.
 4. Convert external snippets by preserving behavior and semantics while translating imports, styling, tokens, and file placement into the native stack.
 5. Keep a short component map in the design contract: `reuse`, `extend`, `create`, and the reason for each decision.
+
+### Optional MUI + Storybook profile
+
+Use the bundled profile only when the user selects it or requests a new React design-system workspace. For an empty target:
+
+```bash
+python3 /path/to/taste-profile-landing/scripts/install_profile.py \
+  mui-storybook \
+  --target /absolute/path/to/new-react-project
+```
+
+Then run `pnpm install`, `pnpm run sync`, and `pnpm check` in the target. The installer accepts only a new or empty non-symlink target and publishes the completed copy atomically. For an existing project, read [references/mui-storybook-profile.md](references/mui-storybook-profile.md) and port only the chosen theme, components, workflows, and scripts through the project's current conventions.
 
 ## 5. Build a stable layout
 

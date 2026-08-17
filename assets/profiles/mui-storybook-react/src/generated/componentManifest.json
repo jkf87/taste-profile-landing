@@ -1,0 +1,316 @@
+{
+  "components": [
+    {
+      "name": "PrimaryAction",
+      "category": "action",
+      "path": "src/components/action/PrimaryAction.jsx",
+      "story": "src/components/action/PrimaryAction.stories.jsx"
+    },
+    {
+      "name": "SecondaryAction",
+      "category": "action",
+      "path": "src/components/action/SecondaryAction.jsx",
+      "story": "src/components/action/SecondaryAction.stories.jsx"
+    },
+    {
+      "name": "IconAction",
+      "category": "action",
+      "path": "src/components/action/IconAction.jsx",
+      "story": "src/components/action/IconAction.stories.jsx"
+    },
+    {
+      "name": "ActionGroup",
+      "category": "action",
+      "path": "src/components/action/ActionGroup.jsx",
+      "story": "src/components/action/ActionGroup.stories.jsx"
+    },
+    {
+      "name": "LinkAction",
+      "category": "action",
+      "path": "src/components/action/LinkAction.jsx",
+      "story": "src/components/action/LinkAction.stories.jsx"
+    },
+    {
+      "name": "TextInput",
+      "category": "input",
+      "path": "src/components/input/TextInput.jsx",
+      "story": "src/components/input/TextInput.stories.jsx"
+    },
+    {
+      "name": "SearchInput",
+      "category": "input",
+      "path": "src/components/input/SearchInput.jsx",
+      "story": "src/components/input/SearchInput.stories.jsx"
+    },
+    {
+      "name": "SelectInput",
+      "category": "input",
+      "path": "src/components/input/SelectInput.jsx",
+      "story": "src/components/input/SelectInput.stories.jsx"
+    },
+    {
+      "name": "CheckboxField",
+      "category": "input",
+      "path": "src/components/input/CheckboxField.jsx",
+      "story": "src/components/input/CheckboxField.stories.jsx"
+    },
+    {
+      "name": "SwitchField",
+      "category": "input",
+      "path": "src/components/input/SwitchField.jsx",
+      "story": "src/components/input/SwitchField.stories.jsx"
+    },
+    {
+      "name": "RadioField",
+      "category": "input",
+      "path": "src/components/input/RadioField.jsx",
+      "story": "src/components/input/RadioField.stories.jsx"
+    },
+    {
+      "name": "SliderField",
+      "category": "input",
+      "path": "src/components/input/SliderField.jsx",
+      "story": "src/components/input/SliderField.stories.jsx"
+    },
+    {
+      "name": "DateInput",
+      "category": "input",
+      "path": "src/components/input/DateInput.jsx",
+      "story": "src/components/input/DateInput.stories.jsx"
+    },
+    {
+      "name": "TagField",
+      "category": "input",
+      "path": "src/components/input/TagField.jsx",
+      "story": "src/components/input/TagField.stories.jsx"
+    },
+    {
+      "name": "FileInput",
+      "category": "input",
+      "path": "src/components/input/FileInput.jsx",
+      "story": "src/components/input/FileInput.stories.jsx"
+    },
+    {
+      "name": "Badge",
+      "category": "display",
+      "path": "src/components/display/Badge.jsx",
+      "story": "src/components/display/Badge.stories.jsx"
+    },
+    {
+      "name": "StatusChip",
+      "category": "display",
+      "path": "src/components/display/StatusChip.jsx",
+      "story": "src/components/display/StatusChip.stories.jsx"
+    },
+    {
+      "name": "AvatarLabel",
+      "category": "display",
+      "path": "src/components/display/AvatarLabel.jsx",
+      "story": "src/components/display/AvatarLabel.stories.jsx"
+    },
+    {
+      "name": "StatTile",
+      "category": "display",
+      "path": "src/components/display/StatTile.jsx",
+      "story": "src/components/display/StatTile.stories.jsx"
+    },
+    {
+      "name": "QuoteBlock",
+      "category": "display",
+      "path": "src/components/display/QuoteBlock.jsx",
+      "story": "src/components/display/QuoteBlock.stories.jsx"
+    },
+    {
+      "name": "EmptyState",
+      "category": "display",
+      "path": "src/components/display/EmptyState.jsx",
+      "story": "src/components/display/EmptyState.stories.jsx"
+    },
+    {
+      "name": "ProgressCard",
+      "category": "display",
+      "path": "src/components/display/ProgressCard.jsx",
+      "story": "src/components/display/ProgressCard.stories.jsx"
+    },
+    {
+      "name": "CodeBadge",
+      "category": "display",
+      "path": "src/components/display/CodeBadge.jsx",
+      "story": "src/components/display/CodeBadge.stories.jsx"
+    },
+    {
+      "name": "MetricRow",
+      "category": "display",
+      "path": "src/components/display/MetricRow.jsx",
+      "story": "src/components/display/MetricRow.stories.jsx"
+    },
+    {
+      "name": "KeyValueList",
+      "category": "display",
+      "path": "src/components/display/KeyValueList.jsx",
+      "story": "src/components/display/KeyValueList.stories.jsx"
+    },
+    {
+      "name": "PageShell",
+      "category": "layout",
+      "path": "src/components/layout/PageShell.jsx",
+      "story": "src/components/layout/PageShell.stories.jsx"
+    },
+    {
+      "name": "Section",
+      "category": "layout",
+      "path": "src/components/layout/Section.jsx",
+      "story": "src/components/layout/Section.stories.jsx"
+    },
+    {
+      "name": "StackPanel",
+      "category": "layout",
+      "path": "src/components/layout/StackPanel.jsx",
+      "story": "src/components/layout/StackPanel.stories.jsx"
+    },
+    {
+      "name": "Cluster",
+      "category": "layout",
+      "path": "src/components/layout/Cluster.jsx",
+      "story": "src/components/layout/Cluster.stories.jsx"
+    },
+    {
+      "name": "SplitLayout",
+      "category": "layout",
+      "path": "src/components/layout/SplitLayout.jsx",
+      "story": "src/components/layout/SplitLayout.stories.jsx"
+    },
+    {
+      "name": "SidebarLayout",
+      "category": "layout",
+      "path": "src/components/layout/SidebarLayout.jsx",
+      "story": "src/components/layout/SidebarLayout.stories.jsx"
+    },
+    {
+      "name": "BentoGrid",
+      "category": "layout",
+      "path": "src/components/layout/BentoGrid.jsx",
+      "story": "src/components/layout/BentoGrid.stories.jsx"
+    },
+    {
+      "name": "Surface",
+      "category": "layout",
+      "path": "src/components/layout/Surface.jsx",
+      "story": "src/components/layout/Surface.stories.jsx"
+    },
+    {
+      "name": "StickyPanel",
+      "category": "layout",
+      "path": "src/components/layout/StickyPanel.jsx",
+      "story": "src/components/layout/StickyPanel.stories.jsx"
+    },
+    {
+      "name": "ScrollArea",
+      "category": "layout",
+      "path": "src/components/layout/ScrollArea.jsx",
+      "story": "src/components/layout/ScrollArea.stories.jsx"
+    },
+    {
+      "name": "TopBar",
+      "category": "navigation",
+      "path": "src/components/navigation/TopBar.jsx",
+      "story": "src/components/navigation/TopBar.stories.jsx"
+    },
+    {
+      "name": "SideNav",
+      "category": "navigation",
+      "path": "src/components/navigation/SideNav.jsx",
+      "story": "src/components/navigation/SideNav.stories.jsx"
+    },
+    {
+      "name": "TabNav",
+      "category": "navigation",
+      "path": "src/components/navigation/TabNav.jsx",
+      "story": "src/components/navigation/TabNav.stories.jsx"
+    },
+    {
+      "name": "BreadcrumbNav",
+      "category": "navigation",
+      "path": "src/components/navigation/BreadcrumbNav.jsx",
+      "story": "src/components/navigation/BreadcrumbNav.stories.jsx"
+    },
+    {
+      "name": "PaginationBar",
+      "category": "navigation",
+      "path": "src/components/navigation/PaginationBar.jsx",
+      "story": "src/components/navigation/PaginationBar.stories.jsx"
+    },
+    {
+      "name": "StepNav",
+      "category": "navigation",
+      "path": "src/components/navigation/StepNav.jsx",
+      "story": "src/components/navigation/StepNav.stories.jsx"
+    },
+    {
+      "name": "AlertBanner",
+      "category": "feedback",
+      "path": "src/components/feedback/AlertBanner.jsx",
+      "story": "src/components/feedback/AlertBanner.stories.jsx"
+    },
+    {
+      "name": "ToastNotice",
+      "category": "feedback",
+      "path": "src/components/feedback/ToastNotice.jsx",
+      "story": "src/components/feedback/ToastNotice.stories.jsx"
+    },
+    {
+      "name": "LoadingBlock",
+      "category": "feedback",
+      "path": "src/components/feedback/LoadingBlock.jsx",
+      "story": "src/components/feedback/LoadingBlock.stories.jsx"
+    },
+    {
+      "name": "SkeletonCard",
+      "category": "feedback",
+      "path": "src/components/feedback/SkeletonCard.jsx",
+      "story": "src/components/feedback/SkeletonCard.stories.jsx"
+    },
+    {
+      "name": "ProgressOverlay",
+      "category": "feedback",
+      "path": "src/components/feedback/ProgressOverlay.jsx",
+      "story": "src/components/feedback/ProgressOverlay.stories.jsx"
+    },
+    {
+      "name": "ConfirmPanel",
+      "category": "feedback",
+      "path": "src/components/feedback/ConfirmPanel.jsx",
+      "story": "src/components/feedback/ConfirmPanel.stories.jsx"
+    },
+    {
+      "name": "AspectMedia",
+      "category": "media",
+      "path": "src/components/media/AspectMedia.jsx",
+      "story": "src/components/media/AspectMedia.stories.jsx"
+    },
+    {
+      "name": "ImageCard",
+      "category": "media",
+      "path": "src/components/media/ImageCard.jsx",
+      "story": "src/components/media/ImageCard.stories.jsx"
+    },
+    {
+      "name": "Figure",
+      "category": "media",
+      "path": "src/components/media/Figure.jsx",
+      "story": "src/components/media/Figure.stories.jsx"
+    },
+    {
+      "name": "AvatarGroup",
+      "category": "media",
+      "path": "src/components/media/AvatarGroup.jsx",
+      "story": "src/components/media/AvatarGroup.stories.jsx"
+    },
+    {
+      "name": "VideoFrame",
+      "category": "media",
+      "path": "src/components/media/VideoFrame.jsx",
+      "story": "src/components/media/VideoFrame.stories.jsx"
+    }
+  ]
+}

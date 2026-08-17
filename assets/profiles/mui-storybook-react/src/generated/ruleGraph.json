@@ -1,0 +1,83 @@
+{
+  "workflows": [
+    {
+      "id": "component-work",
+      "name": "Component Work",
+      "path": ".agents/workflows/component-work.md"
+    },
+    {
+      "id": "convert-external",
+      "name": "Convert External",
+      "path": ".agents/workflows/convert-external.md"
+    },
+    {
+      "id": "stable-layout",
+      "name": "Stable Layout",
+      "path": ".agents/workflows/stable-layout.md"
+    }
+  ],
+  "rules": [
+    {
+      "id": "accessibility",
+      "name": "Accessibility Rule",
+      "path": ".agents/rules/accessibility.md"
+    },
+    {
+      "id": "component-catalog",
+      "name": "Component Catalog Rule",
+      "path": ".agents/rules/component-catalog.md"
+    },
+    {
+      "id": "design-system",
+      "name": "Design System Rule",
+      "path": ".agents/rules/design-system.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "component-work",
+      "to": "accessibility",
+      "type": "uses"
+    },
+    {
+      "from": "component-work",
+      "to": "component-catalog",
+      "type": "uses"
+    },
+    {
+      "from": "component-work",
+      "to": "design-system",
+      "type": "uses"
+    },
+    {
+      "from": "convert-external",
+      "to": "accessibility",
+      "type": "uses"
+    },
+    {
+      "from": "convert-external",
+      "to": "component-catalog",
+      "type": "uses"
+    },
+    {
+      "from": "convert-external",
+      "to": "design-system",
+      "type": "uses"
+    },
+    {
+      "from": "stable-layout",
+      "to": "accessibility",
+      "type": "uses"
+    },
+    {
+      "from": "stable-layout",
+      "to": "component-catalog",
+      "type": "uses"
+    },
+    {
+      "from": "stable-layout",
+      "to": "design-system",
+      "type": "uses"
+    }
+  ]
+}
