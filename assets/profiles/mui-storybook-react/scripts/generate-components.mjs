@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -73,7 +73,7 @@ const sources = {
   ImageCard: [`import Box from '@mui/material/Box';\nimport Paper from '@mui/material/Paper';\nimport Typography from '@mui/material/Typography';`, `export function ImageCard({ title = 'Design direction', description = 'A local placeholder keeps the story deterministic.', ...props }) { return <Paper component="article" variant="outlined" sx={{ overflow: 'hidden' }} {...props}><Box role="img" aria-label={\`${'${title}'} placeholder\`} sx={{ aspectRatio: '4 / 3', bgcolor: 'secondary.main' }} /><Box sx={{ p: 2 }}><Typography variant="h6">{title}</Typography><Typography variant="body2" color="text.secondary">{description}</Typography></Box></Paper>; }`],
   Figure: [`import Box from '@mui/material/Box';\nimport Typography from '@mui/material/Typography';`, `export function Figure({ label = 'System diagram', caption = 'Generated locally', ...props }) { return <Box component="figure" sx={{ m: 0 }} {...props}><Box role="img" aria-label={label} sx={{ aspectRatio: '3 / 2', bgcolor: 'grey.200', borderRadius: 2 }} /><Typography component="figcaption" variant="caption">{caption}</Typography></Box>; }`],
   AvatarGroup: [`import Avatar from '@mui/material/Avatar';\nimport MuiAvatarGroup from '@mui/material/AvatarGroup';`, `export function AvatarGroup({ names = ['Ada Lovelace', 'Grace Hopper', 'Alan Turing'], max = 4, ...props }) { return <MuiAvatarGroup max={max} {...props}>{names.map((name) => <Avatar key={name} alt={name}>{name.split(' ').map((part) => part[0]).join('')}</Avatar>)}</MuiAvatarGroup>; }`],
-  VideoFrame: [`import Box from '@mui/material/Box';\nimport Typography from '@mui/material/Typography';`, `export function VideoFrame({ label = 'Video preview', poster, ...props }) { return <Box sx={{ position: 'relative', aspectRatio: '16 / 9', bgcolor: 'grey.900', color: 'common.white', display: 'grid', placeItems: 'center', borderRadius: 2 }} {...props}><video controls aria-label={label} poster={poster} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} /><Typography>{label}</Typography></Box>; }`],
+  VideoFrame: [`import Box from '@mui/material/Box';\nimport Typography from '@mui/material/Typography';`, `export function VideoFrame({ label = 'Video preview', src, poster, videoProps = {}, ...props }) { const { style: videoStyle, ...mediaProps } = videoProps; return <Box sx={{ position: 'relative', aspectRatio: '16 / 9', bgcolor: 'grey.900', color: 'common.white', display: 'grid', placeItems: 'center', borderRadius: 2, overflow: 'hidden' }} {...props}><video controls aria-label={label} src={src} poster={poster} {...mediaProps} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', ...videoStyle }} />{!src && <Typography>{label}</Typography>}</Box>; }`],
 };
 
 const argsByName = {
@@ -91,12 +91,14 @@ const interactiveStories = {
   CheckboxField: `import { expect, userEvent, within } from 'storybook/test';\n\nexport default { title: 'Components/input/CheckboxField', component: CheckboxField, tags: ['autodocs'], args: { label: 'Include stories' } };\nexport const Default = { play: async ({ canvasElement }) => { const canvas = within(canvasElement); const checkbox = canvas.getByRole('checkbox', { name: 'Include stories' }); await userEvent.click(checkbox); await expect(checkbox).toBeChecked(); } };\n`,
   LinkAction: `import { expect, within } from 'storybook/test';\n\nexport default { title: 'Components/action/LinkAction', component: LinkAction, tags: ['autodocs'], args: { label: 'Read guide', href: '#guide' } };\nexport const Default = { play: async ({ canvasElement }) => { const canvas = within(canvasElement); await expect(canvas.getByRole('link', { name: 'Read guide' })).toHaveAttribute('href', '#guide'); } };\n`,
   PaginationBar: `import { expect, fn, userEvent, within } from 'storybook/test';\n\nexport default { title: 'Components/navigation/PaginationBar', component: PaginationBar, tags: ['autodocs'], args: { label: 'Result pages', count: 5, onChange: fn() } };\nexport const Default = { play: async ({ canvasElement, args }) => { const canvas = within(canvasElement); await userEvent.click(canvas.getByRole('button', { name: 'Go to page 2' })); await expect(args.onChange).toHaveBeenCalled(); } };\n`,
+  VideoFrame: `import { expect, within } from 'storybook/test';\n\nexport default { title: 'Components/media/VideoFrame', component: VideoFrame, tags: ['autodocs'], args: { label: 'Workshop preview', src: 'data:video/mp4;base64,AAAA', videoProps: { preload: 'none' } } };\nexport const Default = { play: async ({ canvasElement }) => { const canvas = within(canvasElement); const video = canvas.getByLabelText('Workshop preview'); await expect(video).toHaveAttribute('src', 'data:video/mp4;base64,AAAA'); await expect(video).toHaveAttribute('preload', 'none'); } };\n`,
 };
 
 const titleCase = (name) => name.replace(/([a-z])([A-Z])/g, '$1 $2');
 
 for (const [category, names] of Object.entries(catalog)) {
   const directory = path.join(componentRoot, category);
+  await rm(directory, { recursive: true, force: true });
   await mkdir(directory, { recursive: true });
   for (const name of names) {
     const [imports, body] = sources[name];

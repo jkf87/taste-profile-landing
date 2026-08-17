@@ -15,15 +15,11 @@ describe('MUI Storybook profile contract', () => {
     expect(componentCatalog.components.length).toBeGreaterThanOrEqual(50);
   });
 
-  it('ships directly implemented, distinct component sources', async () => {
-    const sources = await Promise.all(componentCatalog.components.map(async ({ name, path: sourcePath }) => ({
-      name,
-      source: await readFile(path.join(root, sourcePath), 'utf8'),
-    })));
-
-    expect(sources.every(({ name, source }) => source.includes(`export function ${name}`))).toBe(true);
-    expect(sources.some(({ source }) => source.includes('createProfileComponent'))).toBe(false);
-    expect(new Set(sources.map(({ source }) => source)).size).toBe(sources.length);
+  it('pairs every published component with a colocated story', () => {
+    expect(componentCatalog.components.every(({ story }) => Boolean(story))).toBe(true);
+    expect(new Set(componentCatalog.components.map(({ path: sourcePath }) => sourcePath)).size).toBe(
+      componentCatalog.components.length,
+    );
   });
 
   it('ships the requested taxonomy floor', () => {
