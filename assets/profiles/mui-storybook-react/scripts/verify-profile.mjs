@@ -23,6 +23,9 @@ const referencedSourcePaths = workflowSources.flatMap((source) => (
 const missingWorkflowReferences = referencedSourcePaths.filter((sourcePath) => (
   !existsSync(path.join(root, sourcePath))
 ));
+const missingCatalogPaths = catalog.components
+  .flatMap(({ path: sourcePath, story }) => [sourcePath, story])
+  .filter((sourcePath) => !existsSync(path.join(root, sourcePath)));
 
 const checks = [
   [catalog.components.length >= 50, `components ${catalog.components.length} >= 50`],
@@ -31,6 +34,12 @@ const checks = [
   [graph.workflows.length === 3, `workflows ${graph.workflows.length} === 3`],
   [graph.rules.length >= 3, `rules ${graph.rules.length} >= 3`],
   [existsSync(accessibilityGate), 'blocking accessibility gate exists'],
+  [
+    missingCatalogPaths.length === 0,
+    missingCatalogPaths.length === 0
+      ? 'component manifest paths resolve'
+      : `missing component manifest paths: ${missingCatalogPaths.join(', ')}`,
+  ],
   [
     missingWorkflowReferences.length === 0,
     missingWorkflowReferences.length === 0

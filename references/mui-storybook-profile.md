@@ -15,7 +15,7 @@ The bundled template at `assets/profiles/mui-storybook-react` contains:
 - `component-work`, `convert-external`, and `stable-layout` workflow documents;
 - generated component inventory, story mapping, rule graph, and Storybook overview pages;
 - a component source generator for reproducible workshop assets;
-- contract tests for direct component sources and synchronized outputs, interactive story assertions, production build, and Storybook static build commands.
+- contract and generator-boundary tests, synchronized outputs, interactive story assertions, production build, and Storybook static build commands.
 
 ## Choose the integration mode
 
@@ -53,7 +53,7 @@ Do not run the installer into a populated root. Inspect the target and move only
 
 | Command | Result |
 |---|---|
-| `pnpm run generate:components` | Recreate the 52 independent MUI component and story pairs |
+| `pnpm run generate:components` | Refresh the 52 managed MUI component/story pairs and their manifest while preserving custom files |
 | `pnpm run sync` | Regenerate component catalog, story mapping, rule graph, and `docs/COMPONENTS.md` |
 | `pnpm verify:profile` | Enforce 50+ components, 50+ stories, 207+ taxonomy items, and workflow presence |
 | `pnpm test` | Run unit contract tests |

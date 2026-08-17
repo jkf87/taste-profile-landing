@@ -6,6 +6,10 @@ import { UI_TAXONOMY_STATS } from '../src/data/uiTaxonomy.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'src');
+const componentManifest = JSON.parse(await readFile(
+  path.join(src, 'generated', 'componentManifest.json'),
+  'utf8',
+));
 
 async function walk(directory) {
   const output = [];
@@ -26,26 +30,16 @@ function titleFromMarkdown(text, fallback) {
 }
 
 const files = await walk(src);
-const componentFiles = await walk(path.join(src, 'components'));
-const components = componentFiles
-  .filter((file) => (
-    file.endsWith('.jsx')
-    && !file.endsWith('.stories.jsx')
-    && !path.basename(file).startsWith('_')
-  ))
-  .map((file) => ({
-    name: path.basename(file, '.jsx'),
-    category: path.basename(path.dirname(file)),
-    path: relative(file),
-    story: files.some((candidate) => candidate === file.replace(/\.jsx$/, '.stories.jsx'))
-      ? relative(file.replace(/\.jsx$/, '.stories.jsx'))
-      : null,
-  }))
+const components = [...componentManifest.components]
   .sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+const generatedStories = new Set(components.map(({ story }) => story));
 
 const stories = files
   .filter((file) => file.endsWith('.stories.jsx'))
   .map((file) => ({ name: path.basename(file, '.stories.jsx'), path: relative(file) }))
+  .filter(({ path: storyPath }) => (
+    !storyPath.startsWith('src/components/') || generatedStories.has(storyPath)
+  ))
   .sort((a, b) => a.path.localeCompare(b.path));
 
 const workflowDir = path.join(root, '.agents', 'workflows');

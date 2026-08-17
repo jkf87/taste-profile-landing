@@ -1,9 +1,45 @@
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const componentRoot = path.join(root, 'src', 'components');
+
+async function statOrNull(target) {
+  try {
+    return await lstat(target);
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
+async function ensureSafeDirectory(directory) {
+  const relative = path.relative(root, directory);
+  if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) {
+    throw new Error(`Refusing directory outside the profile root: ${directory}`);
+  }
+
+  let current = root;
+  for (const segment of relative.split(path.sep)) {
+    current = path.join(current, segment);
+    const stat = await statOrNull(current);
+    if (!stat) {
+      await mkdir(current);
+    } else if (!stat.isDirectory() || stat.isSymbolicLink()) {
+      throw new Error(`Refusing unsafe generated directory: ${current}`);
+    }
+  }
+}
+
+async function writeGeneratedFile(file, contents) {
+  await ensureSafeDirectory(path.dirname(file));
+  const stat = await statOrNull(file);
+  if (stat && (!stat.isFile() || stat.isSymbolicLink())) {
+    throw new Error(`Refusing unsafe generated file: ${file}`);
+  }
+  await writeFile(file, contents);
+}
 
 const catalog = {
   action: ['PrimaryAction', 'SecondaryAction', 'IconAction', 'ActionGroup', 'LinkAction'],
@@ -98,11 +134,10 @@ const titleCase = (name) => name.replace(/([a-z])([A-Z])/g, '$1 $2');
 
 for (const [category, names] of Object.entries(catalog)) {
   const directory = path.join(componentRoot, category);
-  await rm(directory, { recursive: true, force: true });
-  await mkdir(directory, { recursive: true });
+  await ensureSafeDirectory(directory);
   for (const name of names) {
     const [imports, body] = sources[name];
-    await writeFile(path.join(directory, `${name}.jsx`), `${imports}\n\n${body}\n`);
+    await writeGeneratedFile(path.join(directory, `${name}.jsx`), `${imports}\n\n${body}\n`);
     const story = interactiveStories[name] ?? (
       `import { ${name} } from './${name}.jsx';\n\n`
       + `export default { title: 'Components/${category}/${name}', component: ${name}, tags: ['autodocs'], args: ${JSON.stringify(argsByName[name] ?? { label: `${titleCase(name)} preview` })} };\n`
@@ -111,9 +146,19 @@ for (const [category, names] of Object.entries(catalog)) {
     const storyWithComponent = interactiveStories[name]
       ? `import { ${name} } from './${name}.jsx';\n${story}`
       : story;
-    await writeFile(path.join(directory, `${name}.stories.jsx`), storyWithComponent);
+    await writeGeneratedFile(path.join(directory, `${name}.stories.jsx`), storyWithComponent);
   }
 }
 
 const count = Object.values(catalog).reduce((total, names) => total + names.length, 0);
+const components = Object.entries(catalog).flatMap(([category, names]) => names.map((name) => ({
+  name,
+  category,
+  path: `src/components/${category}/${name}.jsx`,
+  story: `src/components/${category}/${name}.stories.jsx`,
+})));
+await writeGeneratedFile(
+  path.join(root, 'src', 'generated', 'componentManifest.json'),
+  `${JSON.stringify({ components }, null, 2)}\n`,
+);
 console.log(`Generated ${count} independent MUI components and stories.`);
