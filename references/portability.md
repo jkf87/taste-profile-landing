@@ -13,6 +13,7 @@ Optional capabilities may improve the workflow:
 - browser automation for repeatable smoke checks;
 - Taste MCP for a live profile;
 - Impeccable Live for selected-element steering.
+- the bundled MUI + Storybook profile for a new React component workshop.
 
 When an optional capability is absent, follow the documented fallback and continue.
 
@@ -53,12 +54,13 @@ Do not preserve an implementation detail merely because it appeared in the refer
 | Browser automation | Manually opened local page and documented observations |
 | Storybook | Existing app route or smallest native preview surface |
 | Framework-specific audit | Project-native build plus the acceptance checklist |
+| MUI + Storybook profile | Native project stack and the core workflow |
 
 ## Prohibited coupling
 
 - absolute paths to another repository;
 - imports from this skill into production code;
-- copied starter-kit components or theme packages;
+- copied third-party components or theme packages without an explicit compatible license;
 - required calls to named external skills;
 - hidden network access from bundled scripts;
 - generated interfaces stored as screenshots.

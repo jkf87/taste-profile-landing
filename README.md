@@ -14,7 +14,9 @@
 4. Impeccable Live가 켜져 있으면 브라우저에서 선택한 요소의 변형을 처리합니다.
 5. 선택 결과를 일반 소스에 반영하고 임시 마커를 정리한 뒤 요청한 깊이로 확인합니다.
 
+문서 우선 설계, 컴포넌트 재사용, 안정 레이아웃, 외부 코드 변환, 규칙 추적 방식을 프레임워크 중립 규칙으로 구성했습니다. 기본 실행에는 UI 프레임워크, Storybook, pnpm, Taste MCP, 이미지 생성 CLI, Impeccable가 필요하지 않습니다.
 
+MUI와 Storybook이 필요한 작업에는 별도 선택형 프로파일을 제공합니다. 프로파일을 선택하면 독립 구현한 52개 컴포넌트, 57개 스토리, 207개 UI 택소노미, Controls, 접근성 패널, Vitest 브라우저 러너, 동기화·생성 스크립트가 함께 설치됩니다.
 
 ## 설치
 
@@ -45,6 +47,45 @@ git clone https://github.com/jkf87/taste-profile-landing.git \
 ```bash
 git -C ~/.codex/skills/taste-profile-landing pull --ff-only
 ```
+
+## MUI + Storybook 프로파일
+
+새 React 작업실을 시작할 때 빈 폴더를 대상으로 설치합니다.
+
+```bash
+python3 ~/.codex/skills/taste-profile-landing/scripts/install_profile.py \
+  mui-storybook \
+  --target ./my-design-workshop
+
+cd ./my-design-workshop
+pnpm install
+pnpm run sync
+pnpm check
+pnpm dev
+```
+
+Storybook은 별도 터미널에서 실행합니다.
+
+```bash
+cd ./my-design-workshop
+pnpm storybook
+```
+
+프로파일 설치기는 새 폴더 또는 비어 있는 일반 폴더만 받습니다. 심볼릭 링크와 내용이 있는 대상은 거부하고, 임시 폴더에서 복사를 끝낸 다음 대상을 원자적으로 교체합니다. 사용 중인 React 프로젝트에 적용할 때는 `$taste-profile-landing`에 “MUI·Storybook 프로파일에서 테마와 선택한 컴포넌트만 현재 프로젝트 방식으로 통합해줘”라고 요청하세요.
+
+### 프로파일 구성
+
+| 기능 | 포함 내용 |
+|---|---|
+| MUI 커스텀 테마 | 팔레트, 타이포그래피, 간격, 모양, 그림자, breakpoint, transition, z-index, component override |
+| 재사용 자산 | 7개 범주의 독립 MUI 컴포넌트 52개와 colocated story |
+| Storybook 작업실 | 57개 스토리, Controls, Docs, taxonomy·catalog·rule graph overview |
+| 접근성·Vitest | a11y addon, 6개 계약 테스트, 57개 Chromium story test, 핵심 play assertion, blocking axe gate |
+| UI 택소노미 | 9개 그룹, 207개 항목 |
+| 워크플로우 | `component-work`, `convert-external`, `stable-layout` |
+| 외부 컴포넌트 변환 | React·TypeScript·Tailwind·styled-components를 MUI theme·`sx`·기존 자산으로 변환 |
+| 자동화 | 52개 컴포넌트 생성, component catalog, story mapping, rule graph, `docs/COMPONENTS.md` 동기화 |
+| 실행 템플릿 | React 19, Vite, MUI 7, Storybook 10, Vitest 4, pnpm lockfile |
 
 ## 30초 시작
 
@@ -159,7 +200,7 @@ Owner review 모드로 진행해줘.
 | Taste MCP | 선택 | 스크린샷, 선택 기록, 기본 취향 파일을 사용합니다 |
 | 이미지 생성기 | 선택 | CSS, 기존 에셋, 플레이스홀더를 사용합니다 |
 | Impeccable Live | 선택 | 디자인 계약을 기준으로 직접 편집합니다 |
-| Storybook·MUI·pnpm | 사용 안 함 | 현재 프로젝트의 도구를 그대로 사용합니다 |
+| Storybook·MUI·pnpm | 선택 | 프로파일을 요청할 때만 해당 프로젝트에 설치합니다 |
 
 번들 Python 스크립트는 표준 라이브러리만 사용하며 네트워크 요청을 실행하지 않습니다.
 
@@ -168,7 +209,9 @@ Owner review 모드로 진행해줘.
 ```bash
 cd ~/.codex/skills/taste-profile-landing
 python3 scripts/doctor.py
+python3 -m unittest discover -s tests
 python3 scripts/audit_static_routes.py --help
+python3 scripts/install_profile.py --help
 ```
 
 정적 경로 프로젝트에서는 다음 검사도 사용할 수 있습니다.
@@ -191,14 +234,18 @@ React, Next.js, Astro, SvelteKit 등에서는 프로젝트 기본 build, lint, t
 ├── SKILL.md                     실행 워크플로우
 ├── agents/openai.yaml           Codex 표시 정보
 ├── assets/                      PRODUCT, DESIGN, TASTE 템플릿
+│   └── profiles/mui-storybook-react/
+│       └── React·MUI·Storybook 실행 템플릿
 ├── references/
 │   ├── core-workflow.md         계획·컴포넌트·레이아웃 흐름
 │   ├── portability.md           독립 실행과 변환 정책
 │   ├── taste-profile.md         기본 취향 기준
 │   ├── acceptance.md            확인 모드와 체크리스트
-│   └── impeccable-live.md       선택형 Live 이벤트 계약
+│   ├── impeccable-live.md       선택형 Live 이벤트 계약
+│   └── mui-storybook-profile.md 선택형 React 작업실 계약
 ├── scripts/
 │   ├── doctor.py                패키지 무결성과 외부 의존성 점검
+│   ├── install_profile.py       선택형 프로파일 충돌 방지 설치기
 │   └── audit_static_routes.py   정적 경로 점검
 └── docs/usage-comic.png         5단계 사용법 만화
 ```

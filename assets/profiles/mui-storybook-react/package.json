@@ -1,0 +1,43 @@
+{
+  "name": "taste-profile-mui-storybook",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "generate:components": "node scripts/generate-components.mjs",
+    "sync": "node scripts/sync-catalog.mjs",
+    "verify:profile": "node scripts/verify-profile.mjs",
+    "test": "vitest run --project unit",
+    "test:stories": "vitest run --project storybook",
+    "check": "pnpm run sync && pnpm verify:profile && pnpm test && pnpm test:stories && pnpm build && pnpm build-storybook"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.5",
+    "@mui/material": "^7.3.5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^10.1.0",
+    "@storybook/addon-docs": "^10.1.0",
+    "@storybook/addon-vitest": "^10.1.0",
+    "@storybook/react-vite": "^10.1.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "@vitest/browser-playwright": "^4.0.14",
+    "playwright": "^1.57.0",
+    "storybook": "^10.1.0",
+    "vite": "^7.2.4",
+    "vitest": "^4.0.14"
+  },
+  "packageManager": "pnpm@11.4.0"
+}

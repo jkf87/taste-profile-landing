@@ -1,6 +1,6 @@
 # Core Workflow
 
-This reference packages the strongest reusable parts of the original starter-kit workflow into a framework-neutral process.
+This reference defines the framework-neutral process used by the skill.
 
 ## Contract chain
 
