@@ -1,0 +1,4 @@
+interface:
+  display_name: "Taste Profile Landing"
+  short_description: "취향을 독립형 랜딩페이지 워크플로우로 구현"
+  default_prompt: "Use $taste-profile-landing to turn my taste references and verified product facts into an original landing-page route using the current project's native stack."
